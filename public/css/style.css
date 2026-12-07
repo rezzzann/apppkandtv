@@ -1,0 +1,383 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080b09;
+    --panel: #111713;
+    --panel-light: #18221b;
+    --green: #1c8b54;
+    --gold: #c9a45b;
+    --text: #f2f0e9;
+    --muted: #89938a;
+    --border: rgba(201,164,91,.2);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 35%, #14241a 0%, transparent 65%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', Arial, sans-serif;
+}
+
+.display-page {
+    min-height: 100vh;
+    padding: 28px 42px;
+    overflow: hidden;
+}
+
+.topbar {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.brand span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--muted);
+}
+
+.topbar h1 {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(22px, 2.4vw, 36px);
+    font-weight: 700;
+}
+
+button {
+    justify-self: end;
+    padding: 11px 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel-light);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.display-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 22px;
+    padding-top: 24px;
+    height: calc(100vh - 115px);
+}
+
+.timer-panel,
+.players-panel,
+.achievements-panel {
+    background: linear-gradient(145deg, rgba(24,34,27,.96), rgba(13,18,14,.98));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.timer-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.level-label,
+.blinds span,
+.next-level span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.level-number {
+    margin-top: 12px;
+    color: var(--gold);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.timer {
+    margin: 10px 0;
+    font-size: clamp(90px, 13vw, 180px);
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -5px;
+}
+
+.blinds {
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    margin-top: 18px;
+}
+
+.blinds div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.blinds strong {
+    color: var(--gold);
+    font-size: 38px;
+}
+
+.next-level {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+.next-level strong {
+    font-size: 22px;
+}
+
+.break-info {
+    margin-top: 16px;
+    color: var(--green);
+    font-weight: 700;
+}
+
+.players-panel h2,
+.achievements-panel h2 {
+    margin: 0 0 22px;
+    color: var(--gold);
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.players-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.player {
+    padding: 13px 15px;
+    border-radius: 8px;
+    background: var(--panel-light);
+    border: 1px solid rgba(255,255,255,.04);
+    font-weight: 600;
+}
+
+.player.eliminated {
+    color: #68716a;
+    text-decoration: line-through;
+    opacity: .5;
+}
+
+.achievements-panel {
+    grid-column: 1 / -1;
+    min-height: 130px;
+}
+
+#achievementsList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 800px) {
+    .display-page {
+        padding: 15px;
+        overflow: auto;
+    }
+
+    .topbar {
+        grid-template-columns: 1fr auto;
+    }
+
+    .topbar h1 {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .display-layout {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+    }
+
+    .timer {
+        font-size: 90px;
+    }
+
+    .blinds {
+        gap: 30px;
+    }
+
+    .achievements-panel {
+        min-height: 120px;
+    }
+}
+
+/* ПАНЕЛЬ ОРГАНИЗАТОРА */
+
+.remote-page {
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.remote-header {
+    max-width: 900px;
+    margin: 0 auto 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.remote-header h1 {
+    margin: 18px 0 10px;
+    font-size: 25px;
+}
+
+#connectionStatus {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.remote-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.remote-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #18221b, #101511);
+}
+
+.remote-card h2 {
+    margin: 0 0 18px;
+    color: var(--gold);
+    font-size: 17px;
+}
+
+.remote-card label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.remote-card input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: #080d09;
+    color: var(--text);
+    font: inherit;
+}
+
+.remote-card input:focus {
+    border-color: var(--green);
+}
+
+.remote-card button {
+    justify-self: auto;
+    min-height: 42px;
+    margin: 3px;
+}
+
+.remote-card button.primary {
+    background: #176b43;
+    border-color: #278b5b;
+}
+
+.remote-timer {
+    margin: 10px 0 20px;
+    color: var(--gold);
+    font-size: 58px;
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.remote-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.add-player {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.add-player input {
+    flex: 1;
+    width: 0;
+}
+
+.add-player button {
+    flex-shrink: 0;
+}
+
+.remote-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    font-size: 13px;
+}
+
+.remote-row span {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+    .remote-page {
+        padding: 14px;
+    }
+
+    .remote-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .remote-card {
+        padding: 17px;
+    }
+
+    .remote-timer {
+        font-size: 52px;
+    }
+
+    .remote-buttons button {
+        flex: 1;
+    }
+}
